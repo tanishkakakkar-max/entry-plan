@@ -634,6 +634,7 @@ a.cite:hover { background: var(--maroon); color: var(--white); transform: transl
 .strategy h3 { margin: 0; font-size: 18px; }
 .strategy-example { margin: 0; font-size: 13px; color: var(--muted); }
 .strategy-meters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; }
+@media (max-width: 360px) { .strategy-meters { grid-template-columns: 1fr 1fr; } }
 .strategy-meters dt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .strategy-meters dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 4px 8px; text-align: center; }
 .strategy-meters dd.good { background: #e8f1e4; color: var(--go); }

@@ -7,7 +7,7 @@ const PHOTOS = {
   sail: { src: "/photos/sail.jpg", w: 700, h: 1244, caption: "set sail" },
   palm: { src: "/photos/palm.jpg", w: 900, h: 621, caption: "sunny side up" },
   cove: { src: "/photos/cove.jpg", w: 900, h: 641, caption: "found it!" },
-  lake: { src: "/photos/lake.jpg", w: 900, h: 644, caption: "the long way round" },
+  lake: { src: "/photos/lake.jpg", w: 900, h: 644, caption: "the long way" },
 } as const;
 
 export function PlanCta({

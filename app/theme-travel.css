@@ -29,6 +29,9 @@ h1 em, h2 em, .section-title em, .hero-title em { color: var(--lagoon); }
 
 /* wordmark */
 .wordmark { font-family: var(--serif) !important; font-weight: 700 !important; font-style: italic !important; font-size: 32px; color: var(--maroon); }
+.wordmark { white-space: nowrap; }
+@media (max-width: 420px) { .wordmark { font-size: 27px; } }
+@media (max-width: 350px) { .wordmark { font-size: 23px; } }
 .wordmark-dot { background: var(--lagoon); }
 .footer-mark { font-family: var(--serif) !important; font-style: italic; font-weight: 500; color: #ffffff !important; }
 
@@ -38,6 +41,11 @@ h1 em, h2 em, .section-title em, .hero-title em { color: var(--lagoon); }
 .nav nav a:hover { background: var(--blush-soft); }
 .nav .nav-cta { background: var(--maroon); border-color: var(--maroon); }
 .nav .nav-cta:hover, .nav .nav-cta.active { background: var(--lagoon); border-color: var(--lagoon); }
+@media (min-width: 768px) {
+  .nav nav a, .nav nav a.active { font-size: 17.5px; font-weight: 700; padding: 9px 20px; letter-spacing: 0.01em; }
+  .nav .nav-cta { font-size: 17px; font-weight: 700; padding: 11px 24px; letter-spacing: 0.01em; }
+  .wordmark { font-size: 35px; }
+}
 
 /* buttons */
 .btn-dark, .btn-orange { background: var(--maroon); }
@@ -103,6 +111,7 @@ h1 em, h2 em, .section-title em, .hero-title em { color: var(--lagoon); }
 .polaroid { margin: 0; background: var(--white); padding: 10px 10px 40px; box-shadow: 0 14px 30px -18px rgba(23, 42, 58, 0.5); position: relative; transition: transform 0.45s var(--spring), box-shadow 0.35s; }
 .polaroid img { display: block; width: 100%; aspect-ratio: 1 / 0.86; object-fit: cover; }
 .polaroid figcaption { position: absolute; left: 6px; right: 6px; bottom: 8px; text-align: center; font: 26px/1 var(--hand); color: var(--ink); white-space: nowrap; overflow: hidden; }
+@media (max-width: 420px) { .polaroid figcaption { font-size: 21px; } }
 .polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: rgba(220, 237, 234, 0.85); transform: rotate(-3deg); z-index: 1; }
 .polaroid:hover { transform: rotate(0deg) scale(1.04) !important; box-shadow: 0 22px 40px -20px rgba(23, 42, 58, 0.55); }
 

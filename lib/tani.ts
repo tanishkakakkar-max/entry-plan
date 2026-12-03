@@ -14,12 +14,17 @@ export const SUGGESTIONS = ["How do codes work?", "Which countries?", "How long 
 // Keyword answers for when the chat API can't be reached (or has no key in local development).
 const FALLBACK: { match: RegExp; face: Face; reply: string }[] = [
   {
-    match: /code|free|credit|how many/i,
+    match: /\bcodes?\b|free|credit|how many plans/i,
     face: "pointing",
     reply: "Go to **Create**, type your email and press **Send code**. Your code shows up right there and gives you 5 free plans. Each finished plan uses one.",
   },
   {
-    match: /countr|where|market|japan|singapore|india|us\b|united states/i,
+    match: /contact|touch|email|reach|talk/i,
+    face: "pointing",
+    reply: "Email me at contact@findyourfirstport.com. It's also in the footer of every page.",
+  },
+  {
+    match: /countr|market|japan|singapore|india|\busa?\b|united states|america/i,
     face: "smile",
     reply: "Four for now: Japan, Singapore, India and the United States. Your brand can be based anywhere.",
   },
@@ -33,11 +38,6 @@ const FALLBACK: { match: RegExp; face: Face; reply: string }[] = [
     match: /who|built|tanishka|about you|founder/i,
     face: "relaxed",
     reply: "I'm Tanishka, a business administration student at San José State, concentrating in marketing with a minor in computer science. I built First Port to make market research for going abroad quick and affordable, even for small brands.",
-  },
-  {
-    match: /contact|touch|email|reach|talk/i,
-    face: "pointing",
-    reply: "Email me at contact@findyourfirstport.com. It's also in the footer of every page.",
   },
   {
     match: /sample|example/i,
