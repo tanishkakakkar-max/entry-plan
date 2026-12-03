@@ -377,8 +377,8 @@ export function CreateApp() {
               >
                 {field("website", "Brand website", "yourbrand.com", { optional: true })}
                 {field("brand", "Brand name", "e.g. Kumo Candles")}
-                {field("product", "What you sell", "e.g. soy candles in ceramic vessels, made in Melbourne", { long: true })}
-                {field("customer", "Who buys it", "e.g. women 25-40 who buy home fragrance as gifts", { long: true, optional: true })}
+                {field("product", "What you sell", "e.g. soy candles from Melbourne", { long: true })}
+                {field("customer", "Who buys it", "e.g. women 25-40 who buy gifts", { long: true, optional: true })}
                 {field("price", "Price range", "e.g. $28-45", { optional: true })}
                 <button className="btn btn-dark btn-block">Continue</button>
                 <p className="form-aside">
@@ -428,8 +428,8 @@ export function CreateApp() {
                 )}
               </label>
               {form.category === OTHER && field("categoryOther", "Your category", "e.g. pet care, toys, consulting", { max: OTHER_MAX })}
-              {field("identity", "Brand personality", "e.g. calm, playful, premium, made to last", { long: true, optional: true })}
-              {field("stage", "Where you sell today", "e.g. pre-launch, Shopify DTC, 40 boutiques in Australia", { optional: true })}
+              {field("identity", "Brand personality", "e.g. calm, playful, premium", { long: true, optional: true })}
+              {field("stage", "Where you sell today", "e.g. pre-launch, Shopify, Etsy", { optional: true })}
               <div className="form-row">
                 <button type="button" className="btn btn-line" onClick={() => goTo(0)}>
                   <span aria-hidden="true">←</span> Back

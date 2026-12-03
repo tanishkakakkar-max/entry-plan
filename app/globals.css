@@ -832,3 +832,15 @@ main:not(:has(.plan-cta)) + .footer { margin-top: 96px; }
   .hero .start-map { margin-right: 0; }
   .hero-inner { gap: clamp(28px, 2.6vw, 44px); }
 }
+
+/* Bigger screens (15-inch laptops and up) show the same layout as a 13-inch, scaled up in proportion,
+   instead of a narrow strip with wide empty margins. The floating Ask Tani button and chat keep their size. */
+@media (min-width: 1600px) { .nav, main, .plan-cta, .footer { zoom: 1.08; } }
+@media (min-width: 1700px) { .nav, main, .plan-cta, .footer { zoom: 1.16; } }
+@media (min-width: 1850px) { .nav, main, .plan-cta, .footer { zoom: 1.26; } }
+@media (min-width: 2000px) { .nav, main, .plan-cta, .footer { zoom: 1.36; } }
+@media (min-width: 2300px) { .nav, main, .plan-cta, .footer { zoom: 1.56; } }
+/* examples never wrap over the underline (iPhone Safari has no auto-sizing for these boxes) */
+.line-field input::placeholder, .line-field textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line-field textarea:placeholder-shown { white-space: nowrap; overflow: hidden; height: calc(1.5em + 20px); }
+@media (max-width: 600px) { .line-field input, .line-field textarea, .line-field select { font-size: 16px; } }
