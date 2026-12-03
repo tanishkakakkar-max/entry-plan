@@ -101,7 +101,7 @@ export default function MarketsPage() {
         </p>
       </section>
 
-      <PlanCta title="Which route fits your brand?" text="Get a free code with 5 plans and First Port will recommend one entry route for your brand and country, with the risks and the first 90 days." />
+      <PlanCta photo="palm" title="Which route fits your brand?" text="Get a free code with 5 plans and First Port will recommend one entry route for your brand and country, with the risks and the first 90 days." />
     </main>
   );
 }

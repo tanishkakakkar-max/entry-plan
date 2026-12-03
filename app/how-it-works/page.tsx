@@ -139,7 +139,7 @@ export default function HowItWorksPage() {
         <AskBox />
       </section>
 
-      <PlanCta />
+      <PlanCta photo="sail" />
     </main>
   );
 }

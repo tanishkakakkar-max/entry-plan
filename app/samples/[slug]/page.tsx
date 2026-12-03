@@ -42,7 +42,7 @@ export default async function SamplePage({ params }: { params: Promise<{ slug: s
       </header>
       <SamplePlan text={s.text} country={s.countryName} next={{ href: `/samples/${next.slug}`, label: `${next.brand} → ${next.countryName}` }} />
     </main>
-    <PlanCta title="Want one for your brand?" />
+    <PlanCta photo="lake" title="Want one for your brand?" />
     </>
   );
 }

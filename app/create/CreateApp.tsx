@@ -37,6 +37,9 @@ const STEP_FIELDS: BriefField[][] = [
 ];
 
 // Must match the rate-limit message streamed by app/api/plan/route.ts.
+// The three steps of Create, named like a trip.
+const JOURNEY = ["Check-in", "Destination", "Boarding"];
+
 const BUSY = "The free AI tier is busy right now";
 const RETRY_SECONDS = 60;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -329,10 +332,18 @@ export function CreateApp() {
 
   return (
     <main className={`wrap page create${step === 2 ? " create-plan" : ""}`} ref={topRef}>
-      <header className="page-head">
+      <header className="page-head create-head">
         <p className="kicker">
-          Step {step + 1} of 3 {editing && step < 2 ? "· editing" : ""}
+          Step {step + 1} of 3 · {JOURNEY[step]} {editing && step < 2 ? "· editing" : ""}
         </p>
+        <ol className="journey" aria-hidden="true">
+          {JOURNEY.map((name, i) => (
+            <li key={name} className={i < step ? "done" : i === step ? "on" : ""}>
+              <span className="journey-dot" />
+              <span className="journey-name">{name}</span>
+            </li>
+          ))}
+        </ol>
         <div className="stepper" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <span key={i} className={i < step ? "done" : i === step ? "on" : ""} />
@@ -409,6 +420,7 @@ export function CreateApp() {
                   </button>
                 ))}
               </div>
+              <div className="create-step2-card">
               <label className={errors.category ? "line-field has-error" : "line-field"}>
                 <span>Category</span>
                 <select value={form.category} aria-invalid={!!errors.category} onChange={(e) => setField("category", e.target.value)}>
@@ -439,6 +451,7 @@ export function CreateApp() {
                 </button>
               </div>
               {hasCode && <p className="privacy-line">This uses one plan from your code. A plan that fails is refunded.</p>}
+              </div>
             </form>
           )}
 
@@ -448,7 +461,12 @@ export function CreateApp() {
                 <div className="progress-card">
                   <TaniFace face="thinking" size={88} idle />
                   <div>
-                    <p className="kicker">Working on your {planCountry} plan</p>
+                    <p className="kicker">Now boarding · your {planCountry} plan</p>
+                    <div className="boarding-run" aria-hidden="true">
+                      <span>YOU</span>
+                      <i />
+                      <span>{({ Japan: "JP", Singapore: "SG", India: "IN", "United States": "US" } as Record<string, string>)[planCountry] ?? "→"}</span>
+                    </div>
                     <p className="progress-say">Reading the {planCountry} research and checking official sources. About 2 minutes, and you can watch it write.</p>
                     {retryIn > 0 && <p className="retry-note">The AI is busy. Retrying in {retryIn}s.</p>}
                     <ol className="progress">

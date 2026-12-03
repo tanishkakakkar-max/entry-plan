@@ -24,7 +24,7 @@ export default function SamplesPage() {
       </header>
       <SampleList samples={list} />
     </main>
-    <PlanCta title="Ready for your own?" />
+    <PlanCta photo="cove" title="Ready for your own?" />
     </>
   );
 }

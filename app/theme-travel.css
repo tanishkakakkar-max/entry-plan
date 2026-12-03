@@ -202,3 +202,67 @@ a.cite:hover { background: var(--maroon); color: #fff; }
 }
 @media (max-width: 1099px) { .polaroids { margin-bottom: 170px; justify-content: flex-start; } }
 .story-stage { z-index: 3; } .polaroids { z-index: 2; }
+
+/* ---------- Create: a trip in three stops ---------- */
+/* scenery header: a faded beach photo behind the title */
+.create-head { position: relative; padding: 28px 28px 26px; margin: 0 0 18px; border-radius: 26px; overflow: hidden; background: var(--white); box-shadow: 0 18px 40px -32px rgba(23, 42, 58, 0.5); isolation: isolate; }
+.create-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 42%, rgba(255, 255, 255, 0.35) 75%, rgba(255, 255, 255, 0.15) 100%), url("/photos/palm.jpg") 70% 55% / cover no-repeat; }
+@media (max-width: 640px) { .create-head { padding: 22px 18px; } .create-head::before { background: linear-gradient(0deg, rgba(255, 255, 255, 0.96) 35%, rgba(255, 255, 255, 0.75) 100%), url("/photos/palm.jpg") 60% 40% / cover no-repeat; } }
+.create-head .stepper { display: none; }
+.create-head h1 { margin-top: 10px; }
+
+/* the journey line: check-in, destination, boarding */
+.journey { list-style: none; margin: 8px 0 0; padding: 0; display: flex; max-width: 460px; position: relative; }
+.journey::before { content: ""; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.journey li { flex: 1; position: relative; display: flex; flex-direction: column; gap: 6px; }
+.journey li:last-child { flex: 0 0 auto; align-items: flex-end; }
+.journey-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 2px solid var(--line-strong); position: relative; z-index: 1; transition: background 0.4s, border-color 0.4s, transform 0.4s var(--spring); }
+.journey li.done .journey-dot { background: var(--lagoon); border-color: var(--lagoon); }
+.journey li.on .journey-dot { background: var(--maroon); border-color: var(--maroon); transform: scale(1.25); box-shadow: 0 0 0 5px rgba(30, 138, 134, 0.18); }
+.journey li.on .journey-dot::after { content: "✈"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font: 15px/1 system-ui, sans-serif; color: var(--maroon); animation: plane-bob 2.4s ease-in-out infinite; }
+@keyframes plane-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -3px); } }
+.journey-name { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.journey li.on .journey-name { color: var(--maroon); }
+
+/* free-code card as a ticket: notched edges and a perforated tear line */
+.code-card { position: relative; background: var(--white); border: 1px solid var(--line); box-shadow: 0 18px 36px -28px rgba(23, 42, 58, 0.5); overflow: visible; }
+.code-card::before { content: "Boarding pass · 5 free plans"; display: block; margin: -4px 0 14px; padding-bottom: 12px; border-bottom: 2px dashed var(--line-strong); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lagoon); }
+.code-card.has-code::before { content: none; }
+.code-card .code-title { color: var(--maroon); }
+.code-card.has-code { background: var(--blush-soft); border-color: var(--blush); }
+.code-tick { background: var(--lagoon); }
+.code-left { color: var(--maroon); }
+
+/* countries as passport stamps; the chosen one gets "Entry approved" */
+.country { border: 2px dashed var(--line-strong); background: var(--white); border-radius: 16px; position: relative; }
+.country:hover { border-color: var(--lagoon); transform: translateY(-4px) rotate(-1deg); }
+.country.on { border-style: solid; border-color: var(--maroon); background: var(--blush-soft); }
+.country.on::after { content: "Entry approved"; position: absolute; top: 10px; right: 8px; padding: 4px 7px; border: 2px solid var(--maroon); border-radius: 6px; font: 700 9px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--maroon); transform: rotate(9deg); animation: stamp 0.35s var(--spring); background: rgba(255, 255, 255, 0.7); }
+@keyframes stamp { from { transform: rotate(9deg) scale(1.8); opacity: 0; } }
+.country-name { color: var(--ink); }
+
+/* "Now boarding" while the plan is written: a plane flying from YOU to the country */
+.progress-card { background: var(--white); border: 1px solid var(--line); box-shadow: 0 18px 36px -28px rgba(23, 42, 58, 0.5); }
+.boarding-run { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; font: 600 22px/1 var(--serif); color: var(--maroon); max-width: 320px; }
+.boarding-run i { flex: 1; height: 2px; position: relative; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.boarding-run i::after { content: "✈"; position: absolute; top: 50%; left: 0; transform: translate(-50%, -55%); font: 16px/1 system-ui, sans-serif; color: var(--lagoon); animation: fly 2.6s ease-in-out infinite; }
+@keyframes fly { 0% { left: 0; } 85%, 100% { left: 100%; } }
+.progress li.active .tick { border-color: var(--lagoon); border-top-color: transparent; }
+.progress li.done .tick { background: var(--lagoon); border-color: var(--lagoon); }
+
+/* a handwritten nudge under the form */
+.form-aside { font-family: var(--sans); }
+.create .tani-bubble { border-color: var(--line); }
+.saved-note { background: var(--blush-soft); }
+.journey { margin-top: 26px; }
+.create-head::before { background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.94) 55%, rgba(255, 255, 255, 0.55) 80%, rgba(255, 255, 255, 0.25) 100%), url("/photos/palm.jpg") 75% 55% / cover no-repeat; }
+/* the answers sit on a white page, like the ticket above them */
+.create-main .step-panel > form { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 22px; box-shadow: 0 18px 36px -30px rgba(23, 42, 58, 0.45); }
+@media (max-width: 640px) { .create-main .step-panel > form { padding: 20px 16px 18px; } }
+.create-main form.step-panel > :not(.countries) { position: relative; }
+.create-main form.step-panel { background: transparent; }
+.create-main form.step-panel .countries { margin-bottom: 18px; }
+.create-main form.step-panel .countries ~ * { }
+.create-step2-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 22px; box-shadow: 0 18px 36px -30px rgba(23, 42, 58, 0.45); }
+@media (max-width: 640px) { .create-step2-card { padding: 20px 16px 18px; } }
+.country.on::after { top: -10px; right: -8px; }
