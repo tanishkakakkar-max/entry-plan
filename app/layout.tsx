@@ -3,6 +3,7 @@ import { BRAND } from "./components/brand";
 import { RevealOnScroll, SiteFooter, SiteNav } from "./components/SiteChrome";
 import { AskTani } from "./components/Tani";
 import "./globals.css";
+import "./theme-travel.css";
 
 // Share previews (LinkedIn, iMessage, Slack) use app/opengraph-image.png; icons are app/icon.svg and app/apple-icon.png.
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Serif+Display:ital@1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Karla:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap"
         />
       </head>
       <body>

@@ -35,6 +35,13 @@ export default function StartPage() {
               <Link href="/create" className="btn btn-dark">
                 Make my plan
               </Link>
+              <span className="hand-note hero-note" aria-hidden="true">
+                <svg viewBox="0 0 70 40">
+                  <path d="M66 28 C 48 6, 22 6, 6 18" />
+                  <path d="M14 10 L5 18 L16 23" />
+                </svg>
+                start here! takes ~2 min
+              </span>
             </div>
           </div>
           <div className="rise rise-2">
@@ -70,6 +77,18 @@ export default function StartPage() {
             <a className="story-link" href={BRAND.authorUrl} target="_blank" rel="noopener noreferrer">
               Find me on LinkedIn <span aria-hidden="true">→</span>
             </a>
+          </div>
+          <div className="polaroids" aria-hidden="true">
+            <figure className="polaroid p-a">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/photos/lake.jpg" alt="" width={900} height={644} />
+              <figcaption>the scenic route</figcaption>
+            </figure>
+            <figure className="polaroid p-b">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/photos/cove.jpg" alt="" width={900} height={641} />
+              <figcaption>a new view</figcaption>
+            </figure>
           </div>
           <div className="story-stage">
             <JumpingTani height={200} />

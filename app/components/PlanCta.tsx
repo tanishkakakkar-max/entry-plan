@@ -5,6 +5,11 @@ export function PlanCta({ title = "Ready to see where your brand fits?", text = 
   return (
     <section className="plan-cta reveal no-print">
       <div className="wrap plan-cta-inner">
+        <figure className="polaroid cta-polaroid" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/photos/window.jpg" alt="" width={700} height={938} />
+          <figcaption>next stop?</figcaption>
+        </figure>
         <div>
           <h2>{title}</h2>
           <p>{text}</p>

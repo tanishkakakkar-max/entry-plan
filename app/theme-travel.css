@@ -1,0 +1,204 @@
+/* Travel-journal theme, ocean palette: seashell page, white cards, sea-glass fills, lagoon and deep teal accents,
+   night-sea text. Cormorant Garamond headlines, Karla body, Nanum Pen Script for the few handwritten notes.
+   It only re-skins: every layout, motion and interaction lives in globals.css. */
+:root {
+  --bg: #faf7f2;
+  --white: #ffffff;
+  --ink: #172a3a;
+  --muted: #56636d;
+  --line: #e1e8e8;
+  --line-strong: #b9c9ca;
+  --maroon: #0f5257; /* accent role: deep teal */
+  --maroon-deep: #0a3c40;
+  --lagoon: #1e8a86;
+  --blush: #bfe0da;
+  --blush-soft: #dcedea;
+  --cream: #eef5f3;
+  --land: #e6ded0;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Karla", system-ui, -apple-system, sans-serif;
+  --hand: "Nanum Pen Script", "Segoe Print", cursive;
+}
+
+/* type: Cormorant runs lighter than the old face, so give headings a touch more weight */
+h1, h2, .section-title, .verdict-headline, .guide-title, .country-name, .market-card h2, .sample-brand, .how-n, .anatomy-n, .tani-chat-name, .tani-name, .ask-tani span:last-child, .code-title, .your-plans-head h2, .your-plans-title { font-family: var(--serif); font-weight: 500; }
+h1 em, h2 em, .section-title em, .hero-title em { color: var(--lagoon); }
+.kicker { color: var(--lagoon); }
+.kicker-light { color: var(--blush); }
+.sample-route { color: var(--lagoon); }
+
+/* wordmark */
+.wordmark { font-family: var(--serif) !important; font-weight: 700 !important; font-style: italic !important; font-size: 32px; color: var(--maroon); }
+.wordmark-dot { background: var(--lagoon); }
+.footer-mark { font-family: var(--serif) !important; font-style: italic; font-weight: 500; color: #ffffff !important; }
+
+/* nav */
+.nav, .nav.scrolled { background: rgba(250, 247, 242, 0.92); border-bottom-color: var(--line); }
+.nav nav a.active, .nav nav a.active:hover { background: var(--maroon); border-color: var(--maroon); }
+.nav nav a:hover { background: var(--blush-soft); }
+.nav .nav-cta { background: var(--maroon); border-color: var(--maroon); }
+.nav .nav-cta:hover, .nav .nav-cta.active { background: var(--lagoon); border-color: var(--lagoon); }
+
+/* buttons */
+.btn-dark, .btn-orange { background: var(--maroon); }
+.btn-dark:hover:not(:disabled), .btn-orange:hover:not(:disabled) { background: var(--lagoon); box-shadow: 0 10px 24px -12px rgba(15, 82, 87, 0.6); }
+.btn-line:hover:not(:disabled), .btn-quiet:hover:not(:disabled) { background: var(--maroon); border-color: var(--maroon); }
+
+/* hero: one wide scenery photo, faded to the page on the left so the headline stays readable */
+.hero::before {
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(250, 247, 242, 0.95) 30%, rgba(250, 247, 242, 0.55) 55%, rgba(250, 247, 242, 0.35) 100%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(250, 247, 242, 0) 22%),
+    url("/photos/sandbar.jpg") 70% 40% / cover no-repeat;
+  animation: none;
+}
+@media (max-width: 959px) {
+  .hero::before { background: linear-gradient(0deg, var(--bg) 8%, rgba(250, 247, 242, 0.88) 45%, rgba(250, 247, 242, 0.7) 100%), url("/photos/sandbar.jpg") 60% 30% / cover no-repeat; }
+}
+.hero-title { font-weight: 500; }
+.hero .lede { color: #3e4c57; }
+
+/* handwritten note by the main button */
+.hero-actions { align-items: center; gap: 18px; }
+.hand-note { display: inline-flex; align-items: center; gap: 8px; font: 30px/1 var(--hand); color: var(--maroon); transform: rotate(-3deg); }
+.hand-note svg { width: 56px; height: 32px; flex: none; }
+.hand-note path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 520px) { .hero-note { display: none; } }
+
+/* map: teal sea routes over a sandy world */
+.world-land { fill: var(--land); stroke: #cfc4b0; }
+.world-country { fill: #a9d3cc; }
+.world-country.on { fill: var(--maroon); }
+.world-route { stroke: var(--lagoon); opacity: 0.8; }
+.origin-dot { stroke: var(--lagoon); }
+.port-dot { fill: var(--lagoon); }
+.pin-halo { fill: var(--blush); }
+.pin-dot { fill: var(--maroon); }
+.port-label { stroke: var(--bg); }
+.port-name:hover, .port-name.on { color: var(--maroon); }
+.port-name::after { background: var(--lagoon); }
+.port-names { color: var(--ink); }
+
+/* boarding pass (StartMap) */
+.boarding-pass { display: grid; grid-template-columns: 1fr auto; margin-top: 14px; max-width: 520px; background: var(--white); border-radius: 14px; box-shadow: 0 16px 34px -24px rgba(23, 42, 58, 0.55); overflow: hidden; animation: bp-in 0.45s var(--spring); }
+@keyframes bp-in { from { transform: translateY(6px) rotate(-1deg); opacity: 0.4; } }
+.bp-main { padding: 12px 16px; min-width: 0; }
+.bp-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.bp-route { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; }
+.bp-route b { display: block; font: 600 28px/1 var(--serif); color: var(--ink); }
+.bp-route small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.bp-route span { font-size: 11.5px; color: var(--muted); }
+.bp-route .bp-to b { color: var(--lagoon); }
+.bp-plane { flex: 1; min-width: 40px; height: 2px; background: repeating-linear-gradient(90deg, var(--lagoon) 0 6px, transparent 6px 11px); position: relative; }
+.bp-plane::after { content: "✈"; position: absolute; right: -2px; top: 50%; transform: translateY(-55%); color: var(--lagoon); font-size: 16px; font-family: system-ui, sans-serif; }
+.bp-teaser { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.bp-stub { padding: 12px 16px; border-left: 2px dashed var(--line-strong); display: grid; align-content: center; gap: 2px; text-align: center; background: var(--blush-soft); position: relative; }
+.bp-stub::before, .bp-stub::after { content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); }
+.bp-stub::before { top: -8px; }
+.bp-stub::after { bottom: -8px; }
+.bp-stub small { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.bp-stub b { font: 600 20px/1.1 var(--serif); color: var(--ink); }
+
+/* polaroids */
+.polaroid { margin: 0; background: var(--white); padding: 10px 10px 40px; box-shadow: 0 14px 30px -18px rgba(23, 42, 58, 0.5); position: relative; transition: transform 0.45s var(--spring), box-shadow 0.35s; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1 / 0.86; object-fit: cover; }
+.polaroid figcaption { position: absolute; left: 6px; right: 6px; bottom: 8px; text-align: center; font: 26px/1 var(--hand); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: rgba(220, 237, 234, 0.85); transform: rotate(-3deg); z-index: 1; }
+.polaroid:hover { transform: rotate(0deg) scale(1.04) !important; box-shadow: 0 22px 40px -20px rgba(23, 42, 58, 0.55); }
+
+/* story: deep teal journal page with two taped polaroids beside the text */
+.story { background: var(--maroon); }
+.story::before { background: radial-gradient(closest-side, rgba(191, 224, 218, 0.18), transparent); }
+.story p { color: #e2efed; }
+.story-link { color: #fff; }
+.polaroids { display: flex; gap: 22px; justify-content: center; padding: 8px 0 16px; }
+.polaroids .polaroid { width: min(42vw, 190px); }
+.p-a { transform: rotate(-5deg); }
+.p-b { transform: rotate(4deg); margin-top: 18px; }
+.p-b::before { background: rgba(191, 224, 218, 0.7); transform: rotate(4deg); }
+@media (min-width: 1100px) {
+  .story-inner { padding-right: 420px; }
+  .polaroids { position: absolute; top: 4px; right: 200px; width: 230px; flex-direction: column; gap: 0; padding: 0; }
+  .polaroids .polaroid { width: 200px; }
+  .p-b { margin: -26px 0 0 34px; }
+}
+
+/* how it works */
+.how-n, .anatomy-n { color: var(--lagoon); }
+.how-list a:hover { background: var(--blush-soft); }
+.how-cta { color: var(--maroon); }
+.step-row .how-n { color: #8fc3bc; }
+.step-row.on .how-n { color: var(--maroon); }
+.step-row.on { background: linear-gradient(90deg, var(--blush-soft), transparent 80%); }
+.step-more p { border-left-color: var(--lagoon); }
+
+/* cards */
+.guide-card .tani-face, .faq-head .tani-face { background: var(--blush-soft); }
+.market-card { position: relative; }
+.market-card::after { content: "Entry approved"; position: absolute; top: 18px; right: 18px; padding: 6px 10px; border: 2px solid currentColor; border-radius: 8px; font: 700 10.5px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(30, 138, 134, 0.6); transform: rotate(8deg); transition: transform 0.4s var(--spring), color 0.3s; pointer-events: none; }
+.market-card:hover::after { transform: rotate(-4deg) scale(1.08); color: var(--maroon); }
+.market-card:hover .country-outline path, .country.on .country-outline path { fill: var(--maroon); }
+@media (max-width: 520px) { .market-card::after { font-size: 9px; padding: 4px 7px; top: 12px; right: 12px; } }
+.route-chips li { background: var(--cream); }
+.market-card .route-chips li:hover { background: var(--blush); }
+.strategy-n { background: var(--lagoon); }
+.strategy.hit { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(15, 82, 87, 0.12), 0 24px 44px -30px rgba(15, 82, 87, 0.5); }
+.strategy:hover, .market-card:hover, .guide-card:hover { box-shadow: 0 24px 44px -30px rgba(23, 42, 58, 0.45); }
+
+/* citations, verdicts, sources */
+.cite { background: var(--blush-soft); color: var(--maroon); }
+a.cite:hover { background: var(--maroon); color: #fff; }
+.verdict-card { border-left-color: var(--lagoon); }
+.verdict-tag { background: var(--maroon); }
+.sources { background: var(--cream); }
+.sources h3 { color: var(--maroon); }
+.table-wrap th { background: var(--cream); }
+.table-wrap tbody tr:hover { background: var(--blush-soft); }
+
+/* Tani */
+.tani-name { color: var(--lagoon); }
+.tani-chat-head { background: linear-gradient(120deg, var(--blush), var(--blush-soft)); }
+.tani-chat-input button { background: var(--maroon); }
+.msg a, .still-asking .lede a, .about-contact .lede a { color: var(--maroon); }
+.tani-chips button, .ask-chips button { border-color: var(--maroon); color: var(--maroon); }
+.tani-chips button:hover, .ask-chips button:hover { background: var(--maroon); color: #fff; }
+
+/* create */
+.code-card { background: var(--cream); }
+.stepper span.done, .stepper span.on::after { background: var(--lagoon); }
+.country.on { border-color: var(--maroon); background: var(--blush-soft); box-shadow: 0 0 0 4px rgba(15, 82, 87, 0.1); }
+.line-field input:focus, .line-field textarea:focus, .line-field select:focus { border-bottom-color: var(--lagoon); box-shadow: 0 1.5px 0 var(--lagoon); }
+.contact-card { background: var(--maroon); }
+
+/* closing band: sea glass with a taped airplane-window polaroid, on a night-sea footer */
+.plan-cta { background: linear-gradient(120deg, #d6ebe7 0%, #e7f2f0 60%, #f3f7f5 100%); }
+.plan-cta-inner { position: relative; }
+.plan-cta-inner::after { content: none; }
+.plan-cta .btn-light { background: var(--maroon); color: #fff; }
+.plan-cta .btn-light:hover { background: var(--lagoon); }
+.plan-cta .btn-line-light { border-color: var(--maroon); color: var(--maroon); }
+.plan-cta .btn-line-light:hover { background: var(--maroon); color: #fff; }
+.cta-polaroid { display: none; }
+@media (min-width: 900px) {
+  .plan-cta-inner { grid-template-columns: auto 1fr auto; gap: 36px; }
+  .cta-polaroid { display: block; width: 128px; padding: 7px 7px 30px; transform: rotate(-6deg); margin: -6px 0; }
+  .cta-polaroid figcaption { font-size: 20px; bottom: 6px; }
+  .cta-polaroid::before { width: 60px; height: 18px; margin-left: -30px; top: -9px; }
+}
+.footer { background: var(--ink); color: #d7e2e6; }
+.footer a { color: #fff; }
+
+/* samples */
+.filter.on { background: var(--maroon); border-color: var(--maroon); }
+.sample-list a:hover { background: linear-gradient(90deg, var(--blush-soft), transparent); }
+.sample-list a:hover .sample-arrow { color: var(--lagoon); }
+.verdict-dot.go { color: var(--lagoon); }
+.polaroid img { height: auto; max-width: 100%; }
+.story h2 em { color: var(--blush); }
+@media (min-width: 1100px) {
+  .story-inner { padding-right: 490px; }
+  .polaroids { right: 210px; top: 0; }
+  .p-b { margin: 4px 0 0 46px; }
+}
+@media (max-width: 1099px) { .polaroids { margin-bottom: 170px; justify-content: flex-start; } }
+.story-stage { z-index: 3; } .polaroids { z-index: 2; }

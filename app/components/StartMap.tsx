@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { COUNTRIES } from "./brand";
 import { WorldMap } from "./Maps";
 
+const CODES: Record<string, string> = { japan: "JP", singapore: "SG", india: "IN", us: "US" };
+
 // The Start page map: the highlighted port drifts through the four countries until someone
 // hovers or picks one. Picking a country (map dot or name) just selects it on the map.
 export function StartMap() {
@@ -56,9 +58,31 @@ export function StartMap() {
           </span>
         ))}
       </figcaption>
-      <p key={port} className="port-teaser" aria-live="polite">
-        <strong>{COUNTRIES.find((c) => c.key === port)?.label}:</strong> {COUNTRIES.find((c) => c.key === port)?.teaser}
-      </p>
+      <div key={port} className="boarding-pass" aria-live="polite">
+        <div className="bp-main">
+          <span className="bp-label">Boarding pass · market entry</span>
+          <div className="bp-route">
+            <div>
+              <small>From</small>
+              <b>YOU</b>
+              <span>Your brand</span>
+            </div>
+            <span className="bp-plane" aria-hidden="true" />
+            <div className="bp-to">
+              <small>To</small>
+              <b>{CODES[port]}</b>
+              <span>{COUNTRIES.find((c) => c.key === port)?.label}</span>
+            </div>
+          </div>
+          <p className="bp-teaser">{COUNTRIES.find((c) => c.key === port)?.teaser}</p>
+        </div>
+        <div className="bp-stub" aria-hidden="true">
+          <small>Gate</small>
+          <b>FP</b>
+          <small>Seat</small>
+          <b>1A</b>
+        </div>
+      </div>
     </figure>
   );
 }
